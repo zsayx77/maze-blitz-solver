@@ -16,7 +16,6 @@ frontier on each side, so it is at least d_s + d_e + 1 long.
 
 import os
 import sys
-from array import array
 
 _WALL = bytes(1 if i == 35 else 0 for i in range(256))  # ord('#') == 35
 _INF = 1 << 30
@@ -33,8 +32,8 @@ def _solve_maze(rows, R, C):
     vis_e = bytearray(walls)
     vis_s[s] = 1
     vis_e[e] = 1
-    dist_s = array('H', bytes(2 * N))
-    dist_e = array('H', bytes(2 * N))
+    dist_s = [0] * N
+    dist_e = [0] * N
     f_s = [s]
     f_e = [e]
     d_s = 0
