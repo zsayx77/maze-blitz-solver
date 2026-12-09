@@ -22,6 +22,20 @@ _INF = 1 << 30
 
 
 def _solve_maze(rows, R, C):
+    # No wall at all: with 4-directional moves and nothing to go around,
+    # the shortest path is exactly the Manhattan distance. The wall scan
+    # is C-speed and short-circuits on the first wall, so walled mazes
+    # pay almost nothing for the check.
+    if not any(35 in row for row in rows):
+        sr = sc = er = ec = -1
+        for i, row in enumerate(rows):
+            j = row.find(83)  # 'S'
+            if j >= 0:
+                sr, sc = i, j
+            j = row.find(69)  # 'E'
+            if j >= 0:
+                er, ec = i, j
+        return abs(sr - er) + abs(sc - ec)
     W = C + 1
     g = b'#' * W + b'#' + b'#'.join(rows) + b'#' * W
     s = g.index(83)  # 'S'
